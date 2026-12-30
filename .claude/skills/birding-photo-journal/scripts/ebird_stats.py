@@ -3,7 +3,11 @@
 
 用法：
   python3 -I ebird_stats.py MyEBirdData.csv --ids S416367891 S416391319 ...   > stats.json
+  python3 -I ebird_stats.py MyEBirdData.csv --nth 187 188                    > stats.json
   python3 -I ebird_stats.py MyEBirdData.csv --from 2026-12-11 --to 2026-12-14 > stats.json
+  python3 -I ebird_stats.py MyEBirdData.csv --from 2026-12-27 --list          （列出清單和編號，給使用者確認）
+  「第 N 份」是把 CSV 裡全部清單依日期時間排序後的序號，和 eBird「我的紀錄清單」的編號一致
+  （已用 2026-12 宜蘭行程的第 169～182 份核對過）。
   可加 --habitats habitats.json（{"地點名稱": "棲地類別", ...}）算各棲地鳥種數與獨有種數。
 
 鳥種計算規則（2026-12 宜蘭這趟和使用者確認過）：
@@ -41,6 +45,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('csv')
     ap.add_argument('--ids', nargs='*')
+    ap.add_argument('--nth', nargs='*', type=int, help='依時間排序的清單序號，例如 187 188')
+    ap.add_argument('--list', action='store_true', help='只列出清單和序號，不做統計')
     ap.add_argument('--from', dest='d0')
     ap.add_argument('--to', dest='d1')
     ap.add_argument('--habitats')
@@ -48,6 +54,16 @@ def main():
     a = ap.parse_args()
 
     rows = list(csv.DictReader(open(a.csv, encoding='utf-8-sig')))
+
+    def when(r):
+        return datetime.strptime(f"{r['日期']} {r['時間'] or '12:00 AM'}", '%Y-%m-%d %I:%M %p')
+
+    first = {}
+    for r in rows:
+        first.setdefault(r['清單編號'], when(r))
+    number = {k: i for i, k in enumerate(sorted(first, key=lambda k: first[k]), 1)}
+    if a.nth:
+        rows = [r for r in rows if number[r['清單編號']] in set(a.nth)]
     if a.ids:
         rows = [r for r in rows if r['清單編號'] in set(a.ids)]
     if a.d0:
@@ -56,10 +72,16 @@ def main():
         rows = [r for r in rows if r['日期'] <= a.d1]
     if not rows:
         sys.exit('找不到符合條件的紀錄')
+    if a.list:
+        seen_ids = OrderedDict()
+        for r in sorted(rows, key=when):
+            c = seen_ids.setdefault(r['清單編號'], [r, 0])
+            c[1] += 1
+        print('序號\t清單編號\t日期\t時間\t地點\t分鐘\t筆數')
+        for k, (r, n) in seen_ids.items():
+            print(f"{number[k]}\t{k}\t{r['日期']}（{WEEK[when(r).weekday()]}）\t{when(r):%H:%M}\t{r['地點名稱']}\t{r['持續時間(分鐘)']}\t{n}")
+        return
     warnings = []
-
-    def when(r):
-        return datetime.strptime(f"{r['日期']} {r['時間'] or '12:00 AM'}", '%Y-%m-%d %I:%M %p')
 
     rows.sort(key=lambda r: (when(r), float(r['分類順序'] or 0)))
 
@@ -89,7 +111,7 @@ def main():
     cls = OrderedDict()
     for r in rows:
         c = cls.setdefault(r['清單編號'], {
-            'id': r['清單編號'], 'date': r['日期'], 'weekday': WEEK[when(r).weekday()],
+            'id': r['清單編號'], 'number': number[r['清單編號']], 'date': r['日期'], 'weekday': WEEK[when(r).weekday()],
             'time': when(r).strftime('%H:%M'), 'location': r['地點名稱'],
             'type': TYPE.get(r['賞鳥類型'], r['賞鳥類型']), 'minutes': num(r['持續時間(分鐘)']),
             'km': r['距離(公里)'], 'party': r['團體人數'], 'species': 0, 'birds': 0,
@@ -99,8 +121,13 @@ def main():
         c['list'].append({'name': r['中文俗名'], 'sci': r['學名'], 'count': num(r['隻數']),
                           'detail': html.unescape(r['觀察細節'] or ''), 'key': counted(r)})
         c['birds'] += num(r['隻數'])
-    for c in cls.values():
-        c['species'] = len({x['key'] for x in c['list'] if x['key']})
+    seen = set()
+    for c in cls.values():  # 依時間順序：每份清單的鳥種數、新增數、累積數（一日行程的累積圖用）
+        ks = {x['key'] for x in c['list'] if x['key']}
+        c['species'] = len(ks)
+        c['new'] = len(ks - seen)
+        seen |= ks
+        c['cumulative'] = len(seen)
 
     # 每天的新增與累積
     days, seen = OrderedDict(), set()

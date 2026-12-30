@@ -47,11 +47,13 @@ nav.scroll a{flex:none;padding:8px 14px;min-height:44px;display:inline-flex;alig
 nav.scroll a:hover{background:var(--paper)}
 
 .grow,.hab{display:grid;gap:10px;margin:18px 0 8px;max-width:860px}
-.grow div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;align-items:center;gap:10px}
+.grow div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.5em;align-items:center;gap:10px}
 .track{height:20px;display:flex;background:var(--paper);border-radius:3px;overflow:hidden}
 .track i{display:block;height:100%}
 .old{background:#9aa39c}.new{background:var(--acc)}
 .note{font-size:15px;color:var(--soft)}
+.wait{display:grid;place-items:center;aspect-ratio:3/2;background:#e3e6df;color:var(--soft);border-radius:4px;font-size:15px}
+.cover .wait{max-width:1200px;margin:0 auto;aspect-ratio:auto;height:clamp(160px,30vh,300px)}
 .day{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(16px,3vw,40px);grid-template-columns:minmax(0,1fr)}
 @media(min-width:960px){.day{grid-template-columns:minmax(0,4fr) minmax(0,9fr)}.day .head{position:sticky;top:16px;align-self:start}}
 .dnum{font-size:clamp(38px,5vw,54px);line-height:1;color:var(--acc);font-weight:700}
@@ -136,7 +138,8 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border:0
 </div>
 </div>
 <figure class="cover">
-<!-- 封面：寬幅照片（約 2.4:1，寬 1560），width/height 寫實際尺寸。data-cap 是放大時的說明，要和 figcaption 一致。 -->
+<!-- 封面：寬幅照片（約 2.4:1，寬 1560），width/height 寫實際尺寸。data-cap 是放大時的說明，要和 figcaption 一致。
+     照片還沒到的草稿：整個 img 和 figcaption 換成 <div class="wait">封面照片待補</div>。 -->
 <img src="img/hero.webp" width="1560" height="640" alt="【描述照片實際內容】" data-cap="【12/13（日）10:47・地點：照片說明】">
 <figcaption>【12/13（日）10:47・地點：照片說明】</figcaption>
 </figure>
@@ -168,6 +171,7 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border:0
 <section class="band" id="trip">
 <div class="wrap">
 <h2>【路線標題，例如：四天的路線：從田野、海岸，走進山區森林】</h2>
+<!-- 一日行程改寫成：「換了一個環境，就會遇到剛才沒看到的鳥。下圖是鳥種數的累積情形：灰色是前一站已經記錄的種類，橘色是這一站新增的種類。」 -->
 <p>每換一種棲地，就會遇到前一天沒出現過的鳥。下圖是鳥種數的累積情形：灰色是之前已記錄的種類，橘色是當天新增的種類。</p>
 <div class="grow" id="grow"></div>
 <div id="days"></div>
@@ -216,6 +220,7 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border:0
 <div class="rank" id="rank"></div>
 </div>
 <div>
+<!-- 清單只有 2～3 份時，「出現在幾份紀錄」意義不大，改成「每一站都看到的鳥：N 種 / 共 M 種」，並舉幾種為例。 -->
 <h2>最常遇到的鳥</h2>
 <p><span class="heron">【12】 份</span> <span class="sub">/ 共 【14】 份紀錄</span></p>
 <p><b style="font-size:21px">【鳥名】</b>【為什麼到處都看得到。】</p>
@@ -264,16 +269,18 @@ dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border:0
 {
 /* ===== 資料：全部換成新行程的內容（以下都是範例） =====
 days：每天一筆。n 第幾天、date、area 地區、sp 當天鳥種數、nw 當天新增種數、txt 當天說明、stops 各站。
+  只有一天時，累積圖自動改成「每一站」：每個 stop 要加 nw（這一站新增的種數，即 stats.json 清單的 new；short 是圖上的短站名）。
   stop：t 開始時間、p 地點、k 地區・棲地、n 鳥種數、m 停留分鐘、id 清單編號（S 開頭）、txt 說明、
         hi 重點鳥（chips；名稱和明星鳥相同或以「明星鳥名 + 空格」開頭時，會自動變成連到明星鳥卡片的 ★ 連結）、
         ph 照片（可省略）：[檔名（img/ 裡、不含 .webp）, 鳥名（公母確定才寫）, 拍攝時間 HH:MM, 替代文字（描述照片實際內容）]
 stars / animals：[卡片 id, 檔名, 中文名, 學名, 日期「12/11（五）」, 地點, 狀態, 拍攝時間「12/11 15:47」, 替代文字, [[段落標題, 內容], ...]]
+  照片還沒到時，檔名、拍攝時間、替代文字留空字串 ''，卡片會顯示「照片待補」。
   明星鳥依第一次記錄的先後排列；animals 不編號。
 hab：[棲地, 鳥種數, 獨有種數, 地點]；rank：[鳥名, 隻數, 說明]；endemic：[鳥名, 出現地點]；groups：[類群, [[鳥名, 隻數], ...]]
 TOTAL 總鳥種數、MAX 單份清單最多種數、HMAX 棲地最多種數。 */
 const days=[
 {n:1,date:'12 月 11 日（五）',area:'範例地區',sp:2,nw:2,txt:'範例：這一天的路線與環境說明。',stops:[
-{t:'10:17',p:'範例濕地',k:'範例縣市・田野濕地',n:2,m:46,id:'S000000000',txt:'範例：這一站記錄到什麼、有什麼特別。',hi:['範例明星鳥','範例鳥 18 隻'],ph:[
+{t:'10:17',p:'範例濕地',short:'範例濕地',nw:2,k:'範例縣市・田野濕地',n:2,m:46,id:'S000000000',txt:'範例：這一站記錄到什麼、有什麼特別。',hi:['範例明星鳥','範例鳥 18 隻'],ph:[
 ['g-example','範例鳥','11:43','範例鳥停在細樹枝上，背景是綠色樹林']]}]}
 ];
 const stars=[
@@ -292,10 +299,11 @@ const $=id=>document.getElementById(id),IMG=window.IMG||{},src=f=>IMG[f]||`img/$
 const star=h=>stars.find(s=>h===s[2]||h.startsWith(s[2]+' '));
 const chip=h=>{const s=star(h);return `<li>${s?`<a href="#s-${s[0]}" title="看明星鳥照片">★ ${h}</a>`:h}</li>`};
 const shot=(p,d)=>`<figure><img src="${src(p[0])}" width="720" height="480" loading="lazy" alt="${p[3]}" data-cap="${p[1]}・${d} ${p[2]}"><figcaption><b>${p[1]}</b>　${p[2]}</figcaption></figure>`;
+const one=days.length===1,steps=one?days[0].stops.map(s=>[s.short||s.p,s.nw]):days.map(d=>[`第 ${d.n} 天`,d.nw]);
 let seen=0;
-$('grow').innerHTML=days.map(d=>{const o=seen;seen+=d.nw;return `<div><span>第 ${d.n} 天</span><span class="track" aria-label="累積 ${seen} 種，當天新增 ${d.nw} 種"><i class="old" style="width:${o/TOTAL*100}%"></i><i class="new" style="width:${d.nw/TOTAL*100}%"></i></span><span>${seen} 種</span></div>`}).join('')+'<p class="note">【一句話說明哪一天新增最多、原因。】</p>';
-$('days').innerHTML=days.map(d=>{const md=d.date.replace(/ 月 /,'/').replace(/ 日.*/,'');return `<div class="day"><div class="head"><div class="dnum">第 ${d.n} 天<small>${d.date}</small></div><h3 style="margin-top:8px">${d.area}</h3><div class="dstat"><span><b>${d.sp}</b> 種</span><span><b>${d.nw}</b> 種是新增的</span><span><b>${d.stops.length}</b> 份紀錄</span></div><p>${d.txt}</p></div><div class="stops">${d.stops.map(s=>`<article class="stop"><div class="tp"><span class="t">${s.t}</span><h3>${s.p}</h3><span class="k">${s.k}・停留 ${s.m} 分鐘</span></div><div class="meter"><i style="width:${s.n/MAX*100}%"></i><span>${s.n} 種</span></div><p>${s.txt}</p>${s.ph?`<div class="shots">${s.ph.map(p=>shot(p,md)).join('')}</div>`:''}<ul class="chips">${s.hi.map(chip).join('')}</ul><a class="go" href="https://ebird.org/checklist/${s.id}" target="_blank" rel="noopener">打開 eBird 紀錄 ↗</a></article>`).join('')}</div></div>`}).join('');
-const card=(c,i)=>`<article class="card" id="s-${c[0]}">${i?`<span class="no" aria-label="第 ${i} 種記錄到的明星鳥">${i}</span>`:''}<img src="${src(c[1])}" width="960" height="640" loading="lazy" alt="${c[8]}" data-cap="${c[2]}・${c[7]}・${c[5]}"><div class="body"><h3>${c[2]} <i class="sci">${c[3]}</i></h3><div class="tags"><span>${c[4]}・${c[5]}</span><em>${c[6]}</em></div>${c[9].map(p=>`<p><b>${p[0]}：</b>${p[1]}</p>`).join('')}<p class="when">照片拍攝：${c[7]}</p></div></article>`;
+$('grow').innerHTML=steps.map(([lab,nw])=>{const o=seen;seen+=nw;return `<div><span>${lab}</span><span class="track" aria-label="累積 ${seen} 種，${one?'這一站':'當天'}新增 ${nw} 種"><i class="old" style="width:${o/TOTAL*100}%"></i><i class="new" style="width:${nw/TOTAL*100}%"></i></span><span>${seen} 種</span></div>`}).join('')+'<p class="note">【一句話說明哪一天（一日行程：哪一站）新增最多、原因。】</p>';
+$('days').innerHTML=days.map(d=>{const md=d.date.replace(/ 月 /,'/').replace(/ 日.*/,'');return `<div class="day"><div class="head"><div class="dnum">${one?'一日行程':`第 ${d.n} 天`}<small>${d.date}</small></div><h3 style="margin-top:8px">${d.area}</h3><div class="dstat"><span><b>${d.sp}</b> 種</span>${one?'':`<span><b>${d.nw}</b> 種是新增的</span>`}<span><b>${d.stops.length}</b> 份紀錄</span></div><p>${d.txt}</p></div><div class="stops">${d.stops.map(s=>`<article class="stop"><div class="tp"><span class="t">${s.t}</span><h3>${s.p}</h3><span class="k">${s.k}・停留 ${s.m} 分鐘</span></div><div class="meter"><i style="width:${s.n/MAX*100}%"></i><span>${s.n} 種</span></div><p>${s.txt}</p>${s.ph?`<div class="shots">${s.ph.map(p=>shot(p,md)).join('')}</div>`:''}<ul class="chips">${s.hi.map(chip).join('')}</ul><a class="go" href="https://ebird.org/checklist/${s.id}" target="_blank" rel="noopener">打開 eBird 紀錄 ↗</a></article>`).join('')}</div></div>`}).join('');
+const card=(c,i)=>`<article class="card" id="s-${c[0]}">${i?`<span class="no" aria-label="第 ${i} 種記錄到的明星鳥">${i}</span>`:''}${c[1]?`<img src="${src(c[1])}" width="960" height="640" loading="lazy" alt="${c[8]}" data-cap="${c[2]}・${c[7]}・${c[5]}">`:'<div class="wait">照片待補</div>'}<div class="body"><h3>${c[2]} <i class="sci">${c[3]}</i></h3><div class="tags"><span>${c[4]}・${c[5]}</span><em>${c[6]}</em></div>${c[9].map(p=>`<p><b>${p[0]}：</b>${p[1]}</p>`).join('')}${c[7]?`<p class="when">照片拍攝：${c[7]}</p>`:''}</div></article>`;
 $('starcards').innerHTML=stars.map((c,i)=>card(c,i+1)).join('');
 if($('animals'))$('animals').innerHTML=animals.map(c=>card(c,0)).join('');
 $('hab').innerHTML=hab.map(h=>`<div><span>${h[0]}</span><span class="bar" style="width:${h[1]/HMAX*100}%" aria-label="${h[1]} 種，其中 ${h[2]} 種只在這類棲地"><i class="only" style="width:${h[2]/h[1]*100}%"></i><i class="share" style="width:${(h[1]-h[2])/h[1]*100}%"></i></span><span><b>${h[1]}</b> 種・獨有 ${h[2]}<br>${h[3]}</span></div>`).join('');
