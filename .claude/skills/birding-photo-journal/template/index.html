@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<!-- 照片版賞鳥遊記範本。所有【】和「範例」資料都要換成新行程的內容；版面、樣式和頁尾程式不用改。 -->
+<title>【網頁標題，例如：田寮洋‧宜蘭冬季賞鳥遊記】</title>
+<meta name="claude:search" content="一份以野鳥照片為主的賞鳥遊記網頁，記錄【季節、天數、地區】看到的鳥。讀者可以依日期捲動每一站的行程與照片、點照片放大，看明星鳥與鳥以外動物的照片卡片，以及棲地比較、數量排行和全部鳥種清單，並打開原始 eBird 紀錄。像一本自然攝影旅行日誌。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f5f1;--paper:#fff;--ink:#1d2521;--soft:#56605a;--line:#d8dcd4;--green:#2f6c4c;--blue:#2a5a83;--acc:#c2621b;--hl:#f6e6b5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-weight:700;line-height:1.2;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.12}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:.45em}
+h3{font-size:21px}
+p{margin:.55em 0;max-width:68ch}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+i.sci{font-style:italic;font-weight:400;font-size:.86em;color:var(--soft)}
+.mark{background:linear-gradient(transparent 60%,var(--hl) 60%)}
+.sub{color:var(--soft);font-size:18px;margin-top:.6em}
+
+header .top{padding-bottom:clamp(18px,2.5vw,28px)}
+.date{display:inline-block;font-size:16px;color:var(--acc);font-weight:700;margin-bottom:10px}
+.cover{margin:0;padding-inline:max(5vw,16px)}
+.cover img{width:100%;max-width:1200px;margin:0 auto;height:clamp(220px,50vh,500px);object-fit:cover;border-radius:6px}
+.cover figcaption,.cap{font-size:14px;color:var(--soft);max-width:1200px;margin:8px auto 0}
+.intro{display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.intro{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px 18px;align-content:start}
+.figs div{padding:10px 0;border-top:1px solid var(--line)}
+.figs b{display:block;font-size:clamp(30px,3.6vw,40px);line-height:1.1;color:var(--green)}
+.figs b.big{color:var(--acc)}
+.figs span{color:var(--soft);font-size:15px}
+
+nav.scroll{display:flex;gap:4px;overflow-x:auto;border-block:1px solid var(--line);padding-block:6px}
+nav.scroll a{flex:none;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);font-size:17px;border-radius:4px}
+nav.scroll a:hover{background:var(--paper)}
+
+.grow,.hab{display:grid;gap:10px;margin:18px 0 8px;max-width:860px}
+.grow div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;align-items:center;gap:10px}
+.track{height:20px;display:flex;background:var(--paper);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%}
+.old{background:#9aa39c}.new{background:var(--acc)}
+.note{font-size:15px;color:var(--soft)}
+.day{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(16px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.day{grid-template-columns:minmax(0,4fr) minmax(0,9fr)}.day .head{position:sticky;top:16px;align-self:start}}
+.dnum{font-size:clamp(38px,5vw,54px);line-height:1;color:var(--acc);font-weight:700}
+.dnum small{display:block;font-size:21px;color:var(--ink);margin-top:10px}
+.dstat{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;color:var(--soft)}
+.dstat b{color:var(--ink);font-size:21px}
+.stops{display:grid;gap:18px}
+.stop{padding:18px clamp(14px,2vw,24px) 14px;background:var(--paper);border-radius:6px;border:1px solid var(--line)}
+.stop .tp{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.stop .t{font-size:20px;color:var(--blue);font-weight:700}
+.stop .k{color:var(--soft);font-size:15px;width:100%}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0 2px;font-size:15px;color:var(--soft)}
+.meter i{display:block;height:8px;background:var(--green);border-radius:4px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:14px 0 6px}
+.shots figure{margin:0}
+.shots img,.card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px;cursor:zoom-in;background:#e3e6df}
+.shots figcaption{font-size:14px;line-height:1.5;color:var(--soft);margin-top:5px}
+.shots figcaption b{color:var(--ink);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 4px;padding:0;list-style:none}
+.chips li{padding:1px 11px;font-size:15px;background:var(--bg);border-radius:999px}
+.chips li a{text-decoration:none;color:var(--acc);font-weight:700}
+.stop a.go{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,2.5vw,28px);margin-top:22px}
+.card{position:relative;background:var(--paper);border-radius:6px;border:1px solid var(--line);padding:10px 10px 18px}
+.card .body{padding:12px 10px 0}
+.card .no{position:absolute;top:18px;left:18px;width:36px;height:36px;display:grid;place-items:center;font-size:18px;font-weight:700;color:#fff;background:var(--acc);border-radius:50%}
+.card h3{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 4px;font-size:15px}
+.tags span{color:var(--acc);font-weight:700}.tags em{font-style:normal;color:var(--soft)}
+.card p{font-size:16px;margin:.45em 0}
+.card p b{color:var(--green)}
+.card .when{font-size:14px;color:var(--soft);margin:6px 0 0}
+
+.hab div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 8.5em;gap:10px;align-items:center}
+.hab .bar{height:20px;display:flex;border-radius:3px;overflow:hidden}
+.hab .bar i{display:block;height:100%}
+.only{background:var(--green)}.share{background:#9fb8cf}
+.hab span:last-child{font-size:15px;color:var(--soft)}
+.hab b{color:var(--ink);font-size:17px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-top:4px}
+.key i{display:inline-block;width:24px;height:12px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.rank{display:grid;gap:10px;margin-top:18px;max-width:900px}
+.rank div{display:grid;grid-template-columns:7em minmax(0,1fr) 3.4em;gap:10px;align-items:center}
+.rank i{display:block;height:18px;background:var(--blue);border-radius:3px}
+.rank em{font-style:normal;text-align:right;font-weight:700}
+.rank small{grid-column:2/4;margin-top:-6px;color:var(--soft);font-size:14px}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.heron{font-size:clamp(52px,7vw,84px);line-height:1;color:var(--green);font-weight:700}
+.endemic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 18px;margin-top:14px;padding:0;list-style:none}
+.endemic li{padding:8px 0;border-bottom:1px solid var(--line)}
+.endemic b{font-size:19px;display:block}
+.endemic span{color:var(--soft);font-size:15px}
+.groups{columns:2 340px;column-gap:clamp(24px,4vw,56px);margin-top:18px}
+.grp{break-inside:avoid;margin-bottom:22px}
+.grp h3{font-size:19px;color:var(--blue);margin-bottom:6px}
+.grp .chips li{background:var(--paper)}
+.grp .chips li b{color:var(--acc);margin-left:4px}
+.dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 32px;margin-top:16px}
+.dict dt{font-size:19px;font-weight:700;color:var(--green)}
+.dict dd{margin:2px 0 0}
+.tint{background:#e9ede5}
+footer{color:var(--soft);font-size:15px}
+footer p{max-width:none}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1100px)}
+dialog::backdrop{background:rgba(15,20,17,.86)}
+dialog img{max-height:82vh;width:auto;margin:0 auto;border-radius:4px}
+dialog p{color:#eef1ec;font-size:15px;text-align:center;max-width:none;margin:10px 48px 0}
+dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+<div class="band top">
+<div class="wrap">
+<span class="date">【2026 年 12 月 11 日到 14 日】</span>
+<h1>【大標，例如：冬天的宜蘭，四天記錄 120 種鳥】</h1>
+<p class="sub">用照片和 【N】 份 eBird 紀錄整理成的賞鳥遊記</p>
+</div>
+</div>
+<figure class="cover">
+<!-- 封面：寬幅照片（約 2.4:1，寬 1560），width/height 寫實際尺寸。data-cap 是放大時的說明，要和 figcaption 一致。 -->
+<img src="img/hero.webp" width="1560" height="640" alt="【描述照片實際內容】" data-cap="【12/13（日）10:47・地點：照片說明】">
+<figcaption>【12/13（日）10:47・地點：照片說明】</figcaption>
+</figure>
+<div class="band">
+<div class="wrap intro">
+<div>
+<p>【前言第一段：遷徙線背景、從哪裡出發、走過哪些棲地。】</p>
+<p>【前言第二段：天數、地點數、紀錄份數、鳥種數、隻次，以及最難得的觀察。】</p>
+<p class="note">照片依相機記錄的拍攝時間，對應到當時所在的那一站。點照片可以放大。</p>
+</div>
+<div class="figs">
+<div><b>【4】 天</b><span>【12/11（五）到 12/14（一）】</span></div>
+<div><b>【14】 份</b><span>eBird 紀錄，涵蓋 【12】 個地點</span></div>
+<div><b class="big">【120】 種</b><span>依鳥種總表計算</span></div>
+<div><b>【1,343】 隻</b><span>【14】 份紀錄的隻數加總</span></div>
+<div><b>【859】 分鐘</b><span>約 【14 小時 19 分】的觀察時間</span></div>
+</div>
+</div>
+</div>
+</header>
+
+<div style="padding-inline:max(5vw,16px)">
+<nav class="wrap scroll" aria-label="章節">
+<a href="#trip">【N】 天的路線</a><a href="#stars">明星鳥</a><a href="#fushan">【鳥以外的動物區塊標題】</a><a href="#habitat">棲地與鳥相</a><a href="#most">數量與特有種</a><a href="#all">全部 【N】 種</a><a href="#words">名詞解釋</a>
+</nav>
+</div>
+
+<main>
+<section class="band" id="trip">
+<div class="wrap">
+<h2>【路線標題，例如：四天的路線：從田野、海岸，走進山區森林】</h2>
+<p>每換一種棲地，就會遇到前一天沒出現過的鳥。下圖是鳥種數的累積情形：灰色是之前已記錄的種類，橘色是當天新增的種類。</p>
+<div class="grow" id="grow"></div>
+<div id="days"></div>
+</div>
+</section>
+
+<section class="band tint" id="stars">
+<div class="wrap">
+<h2>這趟的明星鳥</h2>
+<p>這 【N】 種鳥有的是偏離遷徙路線的迷鳥，有的在台灣數量稀少，或被列為保育類。卡片依照第一次記錄到的先後排列，從【第一天下午某地的某鳥】，到【最後一天某地的某鳥】。</p>
+<div class="cards" id="starcards"></div>
+</div>
+</section>
+
+<!-- 鳥以外的動物：沒有就整段刪掉，連同上方 nav 的連結。 -->
+<section class="band" id="fushan">
+<div class="wrap">
+<h2>【例如：福山植物園的動物】</h2>
+<p>【說明在哪裡遇到、環境特色；並說明這些動物不在 eBird 的鳥類紀錄裡。】</p>
+<div class="cards" id="animals"></div>
+</div>
+</section>
+
+<section class="band tint" id="habitat">
+<div class="wrap two">
+<div>
+<h2>不同棲地，不同的鳥</h2>
+<p>把 【N】 份紀錄依棲地分成【N】類，可以看出「鳥相」（一個地方出現的鳥種組成）和環境的關係。長條的總長是該棲地記錄到的鳥種數，綠色部分是<span class="mark">只在這類棲地出現</span>的種類。</p>
+<div class="hab" id="hab"></div>
+<div class="key"><span><i class="only"></i>只在這類棲地出現</span><span><i class="share"></i>其他棲地也有</span></div>
+</div>
+<div>
+<h3 style="margin-top:.3em">從圖上可以讀到什麼？</h3>
+<p><b>【觀察一】</b>【依 ebird_stats.py 的棲地結果說明，數字要和腳本一致。】</p>
+<p><b>【觀察二】</b>【……】</p>
+<p><b>【觀察三】</b>【……】</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="most">
+<div class="wrap two">
+<div>
+<h2>誰的數量最多？</h2>
+<p>【前幾名加總、占全部隻數的比例，以及原因。】</p>
+<div class="rank" id="rank"></div>
+</div>
+<div>
+<h2>最常遇到的鳥</h2>
+<p><span class="heron">【12】 份</span> <span class="sub">/ 共 【14】 份紀錄</span></p>
+<p><b style="font-size:21px">【鳥名】</b>【為什麼到處都看得到。】</p>
+<h2 style="margin-top:1.2em">台灣特有種</h2>
+<p>這趟記錄到 【N】 種「台灣特有種」，也就是全世界只分布在台灣的鳥。</p>
+<ul class="endemic" id="endemic"></ul>
+</div>
+</div>
+</section>
+
+<section class="band tint" id="all">
+<div class="wrap">
+<h2>全部 【N】 種鳥</h2>
+<p>依鳥類的類群分組，數字是 【N】 天的隻數加總。【說明鳥種數的特殊算法，例如亞種合併、二選一的紀錄怎麼算。】</p>
+<div class="groups" id="groups"></div>
+</div>
+</section>
+
+<section class="band" id="words">
+<div class="wrap">
+<h2>名詞解釋</h2>
+<!-- 依新行程增刪；例子要換成這趟真的有的鳥和地點。 -->
+<dl class="dict">
+<div><dt>遷徙線</dt><dd>候鳥每年往返繁殖地與度冬地的固定路線。台灣位於「東亞—澳大拉西亞遷徙線」上，這條路線從俄羅斯遠東、阿拉斯加一路延伸到東南亞、澳洲和紐西蘭。</dd></div>
+<div><dt>冬候鳥、度冬</dt><dd>在北方繁殖、冬天南下到較溫暖地區過冬的鳥稱為冬候鳥，在當地過冬的行為稱為度冬。</dd></div>
+<div><dt>迷鳥</dt><dd>因為天候或其他原因，偏離正常遷徙路線而意外出現的鳥，例如【這趟的某鳥】。</dd></div>
+<div><dt>特有種、特有亞種</dt><dd>特有種是全世界只分布在某個地區的物種；特有亞種則是物種的分布較廣，但某地區的族群外觀已有穩定差異，例如【某鳥】。</dd></div>
+<div><dt>IUCN 紅皮書等級</dt><dd>國際自然保護聯盟評估物種滅絕風險的標準，由低到高包括無危、近危（NT）、易危（VU）、瀕危（EN）、極危（CR）等。</dd></div>
+<div><dt>eBird</dt><dd>由美國康乃爾大學鳥類研究室經營的公民科學平台。全球鳥友上傳的紀錄，會成為研究鳥類分布、遷徙與族群變化的重要資料。</dd></div>
+<div><dt>移動紀錄、定點紀錄</dt><dd>邊走邊記錄稱為移動紀錄，在同一地點記錄稱為定點紀錄。【這趟哪幾筆是定點紀錄。】</dd></div>
+</dl>
+</div>
+</section>
+</main>
+
+<footer class="band tint">
+<div class="wrap">
+<p>資料來源：【日期】的 【N】 份 eBird 紀錄清單，【由同行鳥友分享／依使用者說明】；鳥種數與隻數依「鳥種總表」整理。鳥名與學名採用 eBird 的台灣中文名稱與分類。每一站都可以點「打開 eBird 紀錄」查看原始資料。</p>
+<p>照片：都是這趟旅程中拍攝的，依相機記錄的拍攝時間對應到各站紀錄。照片只做裁切和縮小，沒有修改鳥和動物本身。【有延伸天空等背景處理時在這裡註明是哪一張。】</p>
+</div>
+</footer>
+
+<dialog id="lb" aria-label="放大照片"><button type="button" aria-label="關閉">×</button><img alt=""><p></p></dialog>
+
+<script>
+{
+/* ===== 資料：全部換成新行程的內容（以下都是範例） =====
+days：每天一筆。n 第幾天、date、area 地區、sp 當天鳥種數、nw 當天新增種數、txt 當天說明、stops 各站。
+  stop：t 開始時間、p 地點、k 地區・棲地、n 鳥種數、m 停留分鐘、id 清單編號（S 開頭）、txt 說明、
+        hi 重點鳥（chips；名稱和明星鳥相同或以「明星鳥名 + 空格」開頭時，會自動變成連到明星鳥卡片的 ★ 連結）、
+        ph 照片（可省略）：[檔名（img/ 裡、不含 .webp）, 鳥名（公母確定才寫）, 拍攝時間 HH:MM, 替代文字（描述照片實際內容）]
+stars / animals：[卡片 id, 檔名, 中文名, 學名, 日期「12/11（五）」, 地點, 狀態, 拍攝時間「12/11 15:47」, 替代文字, [[段落標題, 內容], ...]]
+  明星鳥依第一次記錄的先後排列；animals 不編號。
+hab：[棲地, 鳥種數, 獨有種數, 地點]；rank：[鳥名, 隻數, 說明]；endemic：[鳥名, 出現地點]；groups：[類群, [[鳥名, 隻數], ...]]
+TOTAL 總鳥種數、MAX 單份清單最多種數、HMAX 棲地最多種數。 */
+const days=[
+{n:1,date:'12 月 11 日（五）',area:'範例地區',sp:2,nw:2,txt:'範例：這一天的路線與環境說明。',stops:[
+{t:'10:17',p:'範例濕地',k:'範例縣市・田野濕地',n:2,m:46,id:'S000000000',txt:'範例：這一站記錄到什麼、有什麼特別。',hi:['範例明星鳥','範例鳥 18 隻'],ph:[
+['g-example','範例鳥','11:43','範例鳥停在細樹枝上，背景是綠色樹林']]}]}
+];
+const stars=[
+['example','s-example','範例明星鳥','Genus species','12/11（五）','範例濕地','台灣：不普遍冬候鳥','12/11 15:47','範例明星鳥停在草莖上，背景是綠色草叢',[['辨識','範例：外觀特徵；照片中的性別確定時寫「照片中是公鳥／母鳥」。'],['生態','範例：分布、遷徙、習性，以及為什麼難得。']]]
+];
+const animals=[
+['animal','a-example','範例動物','Genus species','12/14（一）','範例地點','台灣：特有亞種','12/14 09:48','範例動物站在草地上看向鏡頭',[['辨識','範例。'],['生態','範例。使用者沒給的數量不要自己補。']]]
+];
+const hab=[['田野濕地',2,1,'範例濕地']];
+const rank=[['範例鳥',18,'範例說明']];
+const endemic=[['範例特有種','範例地點']];
+const groups=[["範例類群",[["範例明星鳥",1],["範例鳥",18]]]];
+const TOTAL=2,MAX=2,HMAX=2;
+/* ===== 以下程式不用改 ===== */
+const $=id=>document.getElementById(id),IMG=window.IMG||{},src=f=>IMG[f]||`img/${f}.webp`;
+const star=h=>stars.find(s=>h===s[2]||h.startsWith(s[2]+' '));
+const chip=h=>{const s=star(h);return `<li>${s?`<a href="#s-${s[0]}" title="看明星鳥照片">★ ${h}</a>`:h}</li>`};
+const shot=(p,d)=>`<figure><img src="${src(p[0])}" width="720" height="480" loading="lazy" alt="${p[3]}" data-cap="${p[1]}・${d} ${p[2]}"><figcaption><b>${p[1]}</b>　${p[2]}</figcaption></figure>`;
+let seen=0;
+$('grow').innerHTML=days.map(d=>{const o=seen;seen+=d.nw;return `<div><span>第 ${d.n} 天</span><span class="track" aria-label="累積 ${seen} 種，當天新增 ${d.nw} 種"><i class="old" style="width:${o/TOTAL*100}%"></i><i class="new" style="width:${d.nw/TOTAL*100}%"></i></span><span>${seen} 種</span></div>`}).join('')+'<p class="note">【一句話說明哪一天新增最多、原因。】</p>';
+$('days').innerHTML=days.map(d=>{const md=d.date.replace(/ 月 /,'/').replace(/ 日.*/,'');return `<div class="day"><div class="head"><div class="dnum">第 ${d.n} 天<small>${d.date}</small></div><h3 style="margin-top:8px">${d.area}</h3><div class="dstat"><span><b>${d.sp}</b> 種</span><span><b>${d.nw}</b> 種是新增的</span><span><b>${d.stops.length}</b> 份紀錄</span></div><p>${d.txt}</p></div><div class="stops">${d.stops.map(s=>`<article class="stop"><div class="tp"><span class="t">${s.t}</span><h3>${s.p}</h3><span class="k">${s.k}・停留 ${s.m} 分鐘</span></div><div class="meter"><i style="width:${s.n/MAX*100}%"></i><span>${s.n} 種</span></div><p>${s.txt}</p>${s.ph?`<div class="shots">${s.ph.map(p=>shot(p,md)).join('')}</div>`:''}<ul class="chips">${s.hi.map(chip).join('')}</ul><a class="go" href="https://ebird.org/checklist/${s.id}" target="_blank" rel="noopener">打開 eBird 紀錄 ↗</a></article>`).join('')}</div></div>`}).join('');
+const card=(c,i)=>`<article class="card" id="s-${c[0]}">${i?`<span class="no" aria-label="第 ${i} 種記錄到的明星鳥">${i}</span>`:''}<img src="${src(c[1])}" width="960" height="640" loading="lazy" alt="${c[8]}" data-cap="${c[2]}・${c[7]}・${c[5]}"><div class="body"><h3>${c[2]} <i class="sci">${c[3]}</i></h3><div class="tags"><span>${c[4]}・${c[5]}</span><em>${c[6]}</em></div>${c[9].map(p=>`<p><b>${p[0]}：</b>${p[1]}</p>`).join('')}<p class="when">照片拍攝：${c[7]}</p></div></article>`;
+$('starcards').innerHTML=stars.map((c,i)=>card(c,i+1)).join('');
+if($('animals'))$('animals').innerHTML=animals.map(c=>card(c,0)).join('');
+$('hab').innerHTML=hab.map(h=>`<div><span>${h[0]}</span><span class="bar" style="width:${h[1]/HMAX*100}%" aria-label="${h[1]} 種，其中 ${h[2]} 種只在這類棲地"><i class="only" style="width:${h[2]/h[1]*100}%"></i><i class="share" style="width:${(h[1]-h[2])/h[1]*100}%"></i></span><span><b>${h[1]}</b> 種・獨有 ${h[2]}<br>${h[3]}</span></div>`).join('');
+$('rank').innerHTML=rank.map(r=>`<div><span>${r[0]}</span><i style="width:${r[1]/rank[0][1]*100}%"></i><em>${r[1].toLocaleString()}</em><small>${r[2]}</small></div>`).join('');
+$('endemic').innerHTML=endemic.map(e=>`<li><b>${e[0]}</b><span>${e[1]}</span></li>`).join('');
+$('groups').innerHTML=groups.map(g=>`<div class="grp"><h3>${g[0]}（${g[1].length} 種）</h3><ul class="chips">${g[1].map(s=>`<li>${s[0]}<b>${s[1]}</b></li>`).join('')}</ul></div>`).join('');
+const lb=$('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-cap]');if(!im||lb.open)return;li.src=im.currentSrc||im.src;li.alt=im.alt;lp.textContent=im.dataset.cap;lb.showModal()});
+lb.addEventListener('click',e=>{if(e.target!==li)lb.close()});
+}
+</script>
+</body>
+</html>

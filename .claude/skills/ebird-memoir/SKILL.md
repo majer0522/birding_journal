@@ -1,6 +1,6 @@
 ---
 name: ebird-memoir
-description: 用使用者上傳的 eBird 紀錄（MyEBirdData.csv）做一份色鉛筆插畫風的賞鳥旅遊回憶錄網頁，發布成 Claude 網頁，確認後再放上 GitHub Pages。使用者上傳 eBird CSV、給一串 eBird 清單連結，或說「做賞鳥回憶錄」「用紀錄生成網頁」時使用。
+description: 用使用者上傳的 eBird 紀錄（MyEBirdData.csv）做一份色鉛筆插畫風的賞鳥旅遊回憶錄網頁，發布成 Claude 網頁，確認後再放上 GitHub Pages。使用者上傳 eBird CSV、給一串 eBird 清單連結，或說「做賞鳥回憶錄」「用紀錄生成網頁」時使用。開始前一律先問要做照片版（birding-photo-journal）、手繪版還是兩種都做。
 ---
 
 # eBird 賞鳥回憶錄網頁
@@ -19,6 +19,9 @@ description: 用使用者上傳的 eBird 紀錄（MyEBirdData.csv）做一份色
 - 使用者沒給的數字（例如鳥以外動物的隻數）不要自己補。
 
 ## 步驟
+
+### 0. 選版本（每次都問）
+用可點選、也能自己填答案的提問（Claude Code 用 `AskUserQuestion`）問：「這次要做哪一種遊記？」選項：照片版（有照片時推薦）／手繪版（色鉛筆插圖）／兩種都做。選照片版就改照 `birding-photo-journal` skill 做；兩種都做時，先完成照片版，再照這份做手繪版。
 
 ### 1. 收資料
 - **CSV**：請使用者從 eBird「下載我的資料」匯出 MyEBirdData.csv 上傳。ebird.org 的清單頁面會被機器人防護擋住，不要嘗試繞過，一律用 CSV。
